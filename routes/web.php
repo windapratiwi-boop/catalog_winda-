@@ -32,10 +32,17 @@ Route::controller(KeranjangController::class)->prefix('keranjang')->name('keranj
 });
 
 Route::controller(CheckoutController::class)->prefix('checkout')->name('checkout.')->group(function () {
-    Route::get('/',        'index')->name('index');
-    Route::post('/',       'proses')->name('proses');
+    Route::get('/', 'index')->name('index');
+    Route::post('/', 'proses')->name('proses');
     Route::get('/selesai/{pesanan:kode_pesanan}', 'selesai')->name('selesai');
+
+    // ---- baru di Pertemuan 9 ----
+    Route::get('/belum-bayar/{pesanan:kode_pesanan}', 'belumBayar')->name('belum_bayar');
+    Route::post('/bayar/{pesanan:kode_pesanan}', 'bayar')
+        ->middleware('throttle:5,1')
+        ->name('bayar');
 });
+
 
 Route::get('/pesanan',                  [PesananController::class, 'index'])->name('pesanan.index');
 Route::get('/pesanan/{pesanan}',        [PesananController::class, 'show'])->name('pesanan.show');
