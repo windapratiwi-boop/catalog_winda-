@@ -11,6 +11,8 @@ use App\Http\Controllers\BahasaController;
 use App\Http\Controllers\BackOffice\ProdukController as ProdukBackOffice;
 use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\BackOffice\PesananController;
+use App\Http\Controllers\MidtransNotifikasiController;
+
 
 
 Route::get('/', [HalamanController::class, 'home'])->name("home");
@@ -47,6 +49,10 @@ Route::controller(CheckoutController::class)->prefix('checkout')->name('checkout
 Route::get('/pesanan',                  [PesananController::class, 'index'])->name('pesanan.index');
 Route::get('/pesanan/{pesanan}',        [PesananController::class, 'show'])->name('pesanan.show');
 Route::patch('/pesanan/{pesanan}/status', [PesananController::class, 'ubahStatus'])->name('pesanan.status');
+
+Route::post('/midtrans/notifikasi', MidtransNotifikasiController::class)
+    ->name('midtrans.notifikasi');
+
 
 Route::prefix('back-office')->name('back_office.')->group(function () {
 
