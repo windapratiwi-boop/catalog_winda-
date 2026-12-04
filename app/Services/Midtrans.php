@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 use RuntimeException;
+use App\Services\Notifikasi;
 
 class Midtrans
 {
@@ -159,7 +160,9 @@ class Midtrans
      */
     public static function terapkan(Pesanan $pesanan, array $muatan): string
     {
-        return DB::transaction(function () use ($pesanan, $muatan) {
+
+    $jadiLunas = false;
+        $hasil =  DB::transaction(function () use ($pesanan, $muatan, &$jadiLunas) {
 
             // ---------- 1. Kunci baris pesanan ----------
             // Dua notifikasi yang datang bersamaan harus antre,
@@ -229,10 +232,21 @@ class Midtrans
                 }
             }
 
+             // Pertemuan 12: tandai perpindahan menjadi lunas
+            $jadiLunas = $lama !== 'lunas' && $baru === 'lunas';
+
             $pesanan->save();
 
             return $baru;
         });
+
+          // Di LUAR transaksi: baris pesanan sudah tidak terkunci
+        if ($jadiLunas) {
+            Notifikasi::pembayaranLunas($pesanan->fresh());
+        }
+
+        return $hasil;
+
     }
 
 }
