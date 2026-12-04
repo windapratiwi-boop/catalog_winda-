@@ -15,6 +15,8 @@ class Pesanan extends Model
     // ---- baru di Pertemuan 11 ----
     'provinsi', 'kecamatan', 'kecamatan_id',
     'kurir', 'layanan_kurir', 'estimasi_kirim', 'berat_total',
+
+     'kabari_whatsapp'
 ];
 
 
@@ -23,6 +25,7 @@ protected $casts = [
     'batas_bayar'       => 'datetime',
     'dibayar_pada'      => 'datetime',
     'stok_dikembalikan' => 'boolean',
+     'kabari_whatsapp'   => 'boolean',
 ];
 
 /** Riwayat notifikasi pembayaran pesanan ini */
@@ -100,6 +103,11 @@ public function kembalikanStok(): void
     }
 
     $this->stok_dikembalikan = true;
+}
+
+public function pesanWhatsapp()
+{
+    return $this->hasMany(PesanWhatsapp::class);
 }
 
 }
