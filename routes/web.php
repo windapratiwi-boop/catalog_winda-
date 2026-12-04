@@ -13,6 +13,7 @@ use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\BackOffice\PesananController;
 use App\Http\Controllers\MidtransNotifikasiController;
 use App\Http\Controllers\OngkirController;
+use App\Http\Controllers\BackOffice\PesanWhatsappController;
 
 
 
@@ -80,4 +81,15 @@ Route::prefix('back-office')->name('back_office.')->group(function () {
            Route::resource('kategori', KategoriController::class)->except(['show']);
            Route::resource('produk', ProdukBackOffice::class)->except(['show']);
     });
+
+    Route::get('/whatsapp', [PesanWhatsappController::class, 'index'])->name('whatsapp.index');
+Route::post('/whatsapp/{pesan}/kirim-ulang', [PesanWhatsappController::class, 'kirimUlang'])
+    ->middleware('throttle:10,1')
+    ->name('whatsapp.kirim_ulang');
+
+    Route::post('/whatsapp/uji', [PesanWhatsappController::class, 'kirimUji'])
+    ->middleware('throttle:5,1')
+    ->name('whatsapp.uji');
+
+
 });
