@@ -14,6 +14,11 @@ use App\Http\Controllers\BackOffice\PesananController;
 use App\Http\Controllers\MidtransNotifikasiController;
 use App\Http\Controllers\OngkirController;
 use App\Http\Controllers\BackOffice\PesanWhatsappController;
+use App\Mail\PembayaranLunas;
+use App\Mail\PesananDiterima;
+use App\Models\Pesanan;
+use App\Http\Controllers\BackOffice\PesanEmailController;
+
 
 
 
@@ -80,6 +85,22 @@ Route::prefix('back-office')->name('back_office.')->group(function () {
 
            Route::resource('kategori', KategoriController::class)->except(['show']);
            Route::resource('produk', ProdukBackOffice::class)->except(['show']);
+
+           Route::get('/email/pratinjau/{jenis}/{pesanan}', function (string $jenis, Pesanan $pesanan) {
+    return match ($jenis) {
+        'diterima' => new PesananDiterima($pesanan),
+        'lunas'    => new PembayaranLunas($pesanan),
+        default    => abort(404),
+    };
+})->name('email.pratinjau');
+
+
+Route::get('/email', [PesanEmailController::class, 'index'])->name('email.index');
+Route::post('/email/{email}/kirim-ulang', [PesanEmailController::class, 'kirimUlang'])
+    ->middleware('throttle:10,1')
+    ->name('email.kirim_ulang');
+
+
     });
 
     Route::get('/whatsapp', [PesanWhatsappController::class, 'index'])->name('whatsapp.index');

@@ -120,6 +120,14 @@
 
                         <button type="submit" class="btn btn-primary">Ubah</button>
                     </form>
+
+                    <div class="mt-3">
+                        <a href="{{ route('back_office.email.pratinjau', ['diterima', $pesanan]) }}" target="_blank"
+   class="btn btn-outline-secondary btn-sm">Pratinjau Email Diterima</a>
+<a href="{{ route('back_office.email.pratinjau', ['lunas', $pesanan]) }}" target="_blank"
+   class="btn btn-outline-secondary btn-sm">Pratinjau Email Lunas</a>
+
+                    </div>
                 </div>
             </div>
 
