@@ -3,6 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="csrf-token" content="{{ csrf_token() }}">
 
     <title>@yield('judul', 'Back Office') — Toko Saya</title>
 
@@ -10,6 +11,7 @@
     <link rel="stylesheet"
           href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
     <link rel="stylesheet" href="{{ asset('assets/back_office/css/adminlte.css') }}">
+     @stack('css')
 </head>
 <body class="layout-fixed sidebar-expand-lg bg-body-tertiary">
 
@@ -40,6 +42,6 @@
 <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.min.js"></script>
 <script src="{{ asset('assets/back_office/js/adminlte.js') }}"></script>
-
+  @stack('js')
 </body>
 </html>
