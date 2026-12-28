@@ -1,222 +1,53 @@
 @extends('user_front.layouts.app')
 
-
 @section('konten')
-    <section class="bg-gray-50 py-16 sm:py-20 lg:py-24">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+<section class="container mx-auto px-4 py-10">
+    <h1 class="text-3xl font-bold mb-6">Kontak Kami</h1>
 
-        {{-- Header --}}
-        <div class="mx-auto max-w-2xl text-center">
-            <span class="text-sm font-semibold uppercase tracking-[0.25em] text-primary">
-                HALONA BALI
-            </span>
+    <div class="kontak-grid">
+        <div>
+            <div class="bg-white rounded-lg shadow p-6">
+                <h2 class="text-xl font-semibold mb-3">{{ $toko->nama_toko }}</h2>
+                <p class="mb-2">{{ $toko->alamat }}</p>
+                @if ($toko->telepon) <p class="mb-2">Telepon: {{ $toko->telepon }}</p> @endif
+                @if ($toko->email) <p class="mb-4">Email: {{ $toko->email }}</p> @endif
 
-            <h1 class="mt-3 text-4xl font-bold tracking-tight text-gray-900 sm:text-5xl">
-                {{__('web.kontak')}}
-            </h1>
-
-            <p class="mt-5 text-base leading-7 text-gray-600 sm:text-lg">
-                Kami siap membantu menjawab pertanyaan mengenai produk,
-                pemesanan, maupun informasi lainnya tentang HALONA BALI.
-            </p>
+                <a href="{{ $toko->urlBukaPeta() }}" target="_blank" rel="noopener"
+                   class="tombol-peta tombol-utama">Buka di Google Maps</a>
+                <a href="{{ $toko->urlPetunjukArah() }}" target="_blank" rel="noopener"
+                   class="tombol-peta">Petunjuk Arah</a>
+            </div>
         </div>
 
-        {{-- Contact --}}
-        <div class="mt-14 grid gap-8 lg:grid-cols-5 lg:gap-10">
-
-            {{-- Information --}}
-            <div class="lg:col-span-2">
-                <div class="h-full rounded-2xl bg-gray-900 p-8 text-white">
-
-                    <h2 class="text-2xl font-semibold">
-                        Mari Terhubung
-                    </h2>
-
-                    <p class="mt-3 text-sm leading-6 text-gray-300">
-                        Silakan hubungi kami melalui informasi yang tersedia.
-                        Tim HALONA BALI siap membantu Anda.
-                    </p>
-
-                    <div class="mt-10 space-y-7">
-
-                        <div class="flex gap-4">
-                            <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white/10">
-                                <i class="fa-solid fa-location-dot"></i>
-                            </div>
-
-                            <div>
-                                <h3 class="font-semibold"> {{__('web.alamat')}}</h3>
-                                <p class="mt-1 text-sm text-gray-300">
-                                    Abian Semal, Bali
-                                </p>
-                            </div>
-                        </div>
-
-                        <div class="flex gap-4">
-                            <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white/10">
-                                <i class="fa-solid fa-phone"></i>
-                            </div>
-
-                            <div>
-                                <h3 class="font-semibold"> {{__('web.telepon')}}</h3>
-                                <p class="mt-1 text-sm text-gray-300">
-                                    +62 XXX-XXXX-XXXX
-                                </p>
-                            </div>
-                        </div>
-
-                        <div class="flex gap-4">
-                            <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white/10">
-                                <i class="fa-solid fa-envelope"></i>
-                            </div>
-
-                            <div>
-                                <h3 class="font-semibold"> {{__('web.email')}}</h3>
-                                <p class="mt-1 text-sm text-gray-300">
-                                    hello@halonabali.com
-                                </p>
-                            </div>
-                        </div>
-
-                        <div class="flex gap-4">
-                            <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white/10">
-                                <i class="fa-solid fa-clock"></i>
-                            </div>
-
-                            <div>
-                                <h3 class="font-semibold"> {{__('web.jam_buka')}}</h3>
-                                <p class="mt-1 text-sm leading-6 text-gray-300">
-                                    Senin - Jumat<br>
-                                    08:00 - 17:00 WITA
-                                </p>
-                            </div>
-                        </div>
-
-                    </div>
+        <div>
+            @if ($toko->urlSematan())
+                <div class="wadah-peta">
+                    <iframe src="{{ $toko->urlSematan() }}"
+                            title="Peta lokasi {{ $toko->nama_toko }}"
+                            loading="lazy" allowfullscreen
+                            referrerpolicy="strict-origin-when-cross-origin"></iframe>
                 </div>
-            </div>
-
-            {{-- Form --}}
-            <div class="lg:col-span-3">
-                <div class="rounded-2xl bg-white p-8 shadow-sm ring-1 ring-gray-200 sm:p-10">
-
-                    <h2 class="text-2xl font-semibold text-gray-900">
-                         {{__('web.kirim_pesan')}}
-                    </h2>
-
-                    <p class="mt-2 text-sm text-gray-500">
-                        Sampaikan pertanyaan atau pesan Anda kepada kami.
-                    </p>
-
-                    <form class="mt-8 space-y-6">
-
-                        <div>
-                            <label for="nama" class="mb-2 block text-sm font-medium text-gray-700">
-                                 {{__('web.nama_lengkap')}}
-                            </label>
-
-                            <input
-                                type="text"
-                                id="nama"
-                                name="nama"
-                                placeholder="Masukkan nama Anda"
-                                class="w-full rounded-lg border border-gray-300 px-4 py-3 text-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20">
-                        </div>
-
-                        <div>
-                            <label for="email" class="mb-2 block text-sm font-medium text-gray-700">
-                                 {{__('web.email')}}
-                            </label>
-
-                            <input
-                                type="email"
-                                id="email"
-                                name="email"
-                                placeholder="nama@email.com"
-                                class="w-full rounded-lg border border-gray-300 px-4 py-3 text-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20">
-                        </div>
-
-                        <div>
-                            <label for="subjek" class="mb-2 block text-sm font-medium text-gray-700">
-                                 {{__('web.subjek')}}
-                            </label>
-
-                            <input
-                                type="text"
-                                id="subjek"
-                                name="subjek"
-                                placeholder="Masukkan subjek pesan"
-                                class="w-full rounded-lg border border-gray-300 px-4 py-3 text-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20">
-                        </div>
-
-                        <div>
-                            <label for="pesan" class="mb-2 block text-sm font-medium text-gray-700">
-                                 {{__('web.pesan')}}
-                            </label>
-
-                            <textarea
-                                id="pesan"
-                                name="pesan"
-                                rows="5"
-                                placeholder="Tuliskan pesan Anda..."
-                                class="w-full resize-none rounded-lg border border-gray-300 px-4 py-3 text-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"></textarea>
-                        </div>
-
-                        <button
-                            type="submit"
-                            class="inline-flex items-center gap-2 rounded-lg bg-primary px-6 py-3 text-sm font-semibold text-white transition hover:opacity-90">
-
-                            <i class="fa-solid fa-paper-plane"></i>
-                            {{__('web.kirim_pesan')}}
-
-                        </button>
-
-                    </form>
+            @else
+                <div class="peta-cadangan">
+                    <p class="font-semibold mb-1">Peta belum tersedia</p>
+                    <p class="mb-0">Gunakan tombol <strong>Buka di Google Maps</strong> untuk melihat lokasi toko.</p>
                 </div>
-            </div>
-
+            @endif
         </div>
-
-        {{-- Store --}}
-        <div class="mt-12 rounded-2xl bg-white p-8 shadow-sm ring-1 ring-gray-200 sm:p-10">
-
-            <div class="flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
-
-                <div>
-                    <span class="text-sm font-semibold uppercase tracking-[0.2em] text-primary">
-                        HALONA BALI
-                    </span>
-
-                    <h2 class="mt-2 text-3xl font-bold text-gray-900">
-                        Temukan Kami
-                    </h2>
-
-                    <p class="mt-3 max-w-xl text-sm leading-6 text-gray-600">
-                        Kunjungi HALONA BALI untuk melihat koleksi fashion
-                        dan mendapatkan pengalaman berbelanja yang nyaman.
-                    </p>
-                </div>
-
-                <div class="flex items-center gap-4 rounded-xl bg-gray-50 p-5">
-                    <div class="flex h-12 w-12 items-center justify-center rounded-full bg-white text-primary shadow-sm">
-                        <i class="fa-solid fa-location-dot"></i>
-                    </div>
-
-                    <div>
-                        <p class="text-sm font-semibold text-gray-900">
-                             {{__('web.alamat')}}
-                        </p>
-
-                        <p class="mt-1 text-sm text-gray-500">
-                            Abian Semal, Bali, Indonesia
-                        </p>
-                    </div>
-                </div>
-
-            </div>
-
-        </div>
-
     </div>
 </section>
+
+<style>
+    .kontak-grid { display: grid; gap: 1.5rem; }
+    @media (min-width: 1024px) { .kontak-grid { grid-template-columns: 1fr 2fr; align-items: start; } }
+    .wadah-peta { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: .5rem; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,.15); }
+    .wadah-peta iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .peta-cadangan { border: 2px dashed #cbd5e1; border-radius: .5rem; padding: 2rem; text-align: center; color: #475569; background: #f8fafc; }
+    .tombol-peta { display: block; text-align: center; padding: .6rem 1rem; border-radius: .4rem; border: 1px solid #1F3864; color: #1F3864; margin-top: .5rem; font-weight: 600; }
+    .tombol-utama { background: #1F3864; color: #fff; }
+    @media (max-width: 640px) { .wadah-peta { aspect-ratio: 4 / 3; } }
+</style>
+
+<script src="https://maps.googleapis.com/maps/api/js?key=KUNCI&loading=async&callback=siapkanPeta&language=id&region=ID
+"></script>
 @endsection
